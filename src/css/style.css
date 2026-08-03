@@ -700,19 +700,64 @@ select option {
 
 /* FOOTER SECTION */
 footer {
-  text-align: center;
-  font-size: 0.75rem;
-  color: var(--text-muted);
   border-top: 1px solid var(--panel-border);
   padding: 1.5rem 0 0;
   margin-top: auto;
 }
 
-footer a {
-  color: var(--accent-cyan);
-  text-decoration: none;
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
 }
 
-footer a:hover {
-  text-decoration: underline;
+.donations-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
 }
+
+/* Opción A: Glassmorphism */
+.coffee-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.8rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.coffee-btn-glass i {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-cyan);
+  transition: transform 0.3s ease;
+}
+
+.coffee-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--accent-cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(6, 182, 212, 0.18);
+  color: white;
+}
+
+.coffee-btn-glass:hover i {
+  transform: rotate(12deg) scale(1.1);
+}
+
+
