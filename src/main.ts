@@ -1,4 +1,6 @@
 import JSZip from 'jszip';
+import '@phosphor-icons/web/regular';
+import '@phosphor-icons/web/bold';
 import './css/style.css';
 import { generateCFDI40 } from './generators/cfdiGenerator';
 import type { ComprobanteType, GeneratedCFDI } from './generators/cfdiGenerator';
@@ -80,7 +82,7 @@ function handleGeneration(config: ConfigPanelData): void {
           `Archivo generado [${generatedCount + 1}/${count}]: ${item.filename} | Total: $${item.total.toFixed(2)} | UUID: ${item.uuid.substring(0, 8)}...`, 
           'success', 
           {
-            label: '[Ver XML]',
+            label: 'Ver XML',
             callback: () => previewModal.open(item.filename, item.xml)
           }
         );
@@ -125,7 +127,7 @@ function handleGeneration(config: ConfigPanelData): void {
             : (complement === 'cartaporte' 
               ? 'CARTAPORTE31' 
               : (complement === 'comercioexterior' ? 'COMERCIOEXTERIOR' : docType)));
-        a.download = `CFDI40_LOTE_${fileSuffix}_${timestampStr}.zip`;
+        a.download = `CFDI_SANDBOX_${fileSuffix}_${timestampStr}.zip`;
         
         document.body.appendChild(a);
         a.click();
@@ -165,10 +167,3 @@ function getComprobanteTypeLabel(type: ComprobanteType): string {
     default: return 'Desconocido';
   }
 }
-
-// Refresh Lucide Icons on DOM Load
-document.addEventListener('DOMContentLoaded', () => {
-  if ((window as any).lucide) {
-    (window as any).lucide.createIcons();
-  }
-});

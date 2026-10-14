@@ -1,4 +1,6 @@
 import type { ComprobanteType, ComplementType } from '../generators/cfdiGenerator';
+import { EMISOR_CATALOG, RECEPTOR_CATALOG } from '../generators/mockData';
+import type { RFCInfo } from '../generators/mockData';
 
 export interface ConfigPanelData {
   count: number;
@@ -46,6 +48,7 @@ export class ConfigPanel {
     this.onGenerateCallback = onGenerate;
     this.onLogCallback = onLog;
 
+    this.populateCatalogs();
     this.bindEvents();
     
     // Initial catalog synchronization
@@ -53,18 +56,31 @@ export class ConfigPanel {
   }
 
   /**
+   * Renders Emisor/Receptor options from the SAT test catalogs.
+   */
+  private populateCatalogs(): void {
+    const fill = (select: HTMLSelectElement, catalog: RFCInfo[]) => {
+      select.innerHTML = '';
+      select.add(new Option(`Aleatorio (${catalog.length} opciones)`, 'random'));
+      catalog.forEach((item, index) => {
+        select.add(new Option(`${item.rfc} · ${item.name}`, String(index)));
+      });
+    };
+
+    fill(this.emisorSelect, EMISOR_CATALOG);
+    fill(this.receptorSelect, RECEPTOR_CATALOG);
+  }
+
+  /**
    * Disables or enables the main submit button.
    */
   setGenerating(isGenerating: boolean): void {
     this.generateBtn.disabled = isGenerating;
+    this.generateBtn.setAttribute('aria-busy', String(isGenerating));
     if (isGenerating) {
-      this.generateBtn.innerHTML = '<i data-lucide="loader-2" class="animate-spin"></i> Generando Lote...';
+      this.generateBtn.innerHTML = '<i class="ph-bold ph-circle-notch spin" aria-hidden="true"></i><span>Generando lote…</span>';
     } else {
-      this.generateBtn.innerHTML = '<i data-lucide="play"></i> Generar y Descargar Lote (.ZIP)';
-    }
-    
-    if ((window as any).lucide) {
-      (window as any).lucide.createIcons();
+      this.generateBtn.innerHTML = '<i class="ph-bold ph-download-simple" aria-hidden="true"></i><span>Generar y descargar lote (.zip)</span>';
     }
   }
 

@@ -2,6 +2,14 @@
  * Component: ConsolePanel
  * Manages the interactive developer terminal output.
  */
+export type LogType = 'info' | 'success' | 'warning';
+
+const BADGE_LABELS: Record<LogType, string> = {
+  info: 'INFO',
+  success: 'OK',
+  warning: 'AVISO'
+};
+
 export class ConsolePanel {
   private containerEl: HTMLElement;
   private clearBtn: HTMLElement;
@@ -19,33 +27,36 @@ export class ConsolePanel {
    * @param type Severity type (info, success, warning)
    * @param action Optional action button with a label and trigger callback
    */
-  log(message: string, type: 'info' | 'success' | 'warning' = 'info', action?: { label: string; callback: () => void }): void {
+  log(message: string, type: LogType = 'info', action?: { label: string; callback: () => void }): void {
     const timestamp = new Date().toLocaleTimeString();
     
     const logLine = document.createElement('div');
     logLine.className = `log-line ${type}`;
-    
-    // Create base log html content
-    logLine.innerHTML = `
-      <span class="log-timestamp">[${timestamp}]</span>
-      <span class="log-badge">${type}</span>
-      <span class="log-content">${message}</span>
-    `;
 
-    // Append action link dynamically if provided (attaching listener directly)
+    const timeEl = document.createElement('span');
+    timeEl.className = 'log-timestamp';
+    timeEl.textContent = timestamp;
+
+    const badgeEl = document.createElement('span');
+    badgeEl.className = 'log-badge';
+    badgeEl.textContent = BADGE_LABELS[type];
+
+    const contentEl = document.createElement('span');
+    contentEl.className = 'log-content';
+    contentEl.textContent = message;
+
+    // Append action as a real button (keyboard accessible) if provided
     if (action) {
-      const actionLink = document.createElement('span');
-      actionLink.className = 'log-action-link';
-      actionLink.textContent = ` ${action.label}`;
-      actionLink.style.marginLeft = '0.5rem';
-      actionLink.addEventListener('click', () => action.callback());
-      
-      const contentContainer = logLine.querySelector('.log-content');
-      if (contentContainer) {
-        contentContainer.appendChild(actionLink);
-      }
+      const actionBtn = document.createElement('button');
+      actionBtn.type = 'button';
+      actionBtn.className = 'log-action';
+      actionBtn.innerHTML = '<i class="ph ph-eye" aria-hidden="true"></i>';
+      actionBtn.append(action.label);
+      actionBtn.addEventListener('click', () => action.callback());
+      contentEl.appendChild(actionBtn);
     }
-    
+
+    logLine.append(timeEl, badgeEl, contentEl);
     this.containerEl.appendChild(logLine);
     
     // Scroll container to bottom
@@ -57,7 +68,7 @@ export class ConsolePanel {
    */
   clear(): void {
     this.containerEl.innerHTML = '';
-    this.log('Consola reiniciada por el usuario.', 'info');
+    this.log('Consola reiniciada.', 'info');
   }
 
   private bindEvents(): void {

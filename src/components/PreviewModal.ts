@@ -10,6 +10,7 @@ export class PreviewModal {
   private closeBtn: HTMLButtonElement;
   
   private currentXml: string = '';
+  private lastFocused: HTMLElement | null = null;
   private onCopyCallback?: (filename: string) => void;
 
   constructor(onCopy?: (filename: string) => void) {
@@ -32,19 +33,22 @@ export class PreviewModal {
     this.currentXml = xmlContent;
     this.filenameEl.textContent = filename;
     this.xmlContentEl.innerHTML = this.highlightXML(xmlContent);
+
+    // Remember the trigger so focus can return to it on close
+    this.lastFocused = document.activeElement as HTMLElement | null;
     this.modalEl.classList.add('open');
-    
-    // Refresh icons inside the modal if Lucide is loaded
-    if ((window as any).lucide) {
-      (window as any).lucide.createIcons();
-    }
+    this.modalEl.setAttribute('aria-hidden', 'false');
+    this.closeBtn.focus();
   }
 
   /**
    * Closes the modal.
    */
   close(): void {
+    if (!this.modalEl.classList.contains('open')) return;
     this.modalEl.classList.remove('open');
+    this.modalEl.setAttribute('aria-hidden', 'true');
+    this.lastFocused?.focus();
   }
 
   private bindEvents(): void {
@@ -58,6 +62,11 @@ export class PreviewModal {
       }
     });
 
+    // Escape key closes the dialog
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') this.close();
+    });
+
     // Copy to clipboard click
     this.copyBtn.addEventListener('click', () => {
       if (!this.currentXml) return;
@@ -65,8 +74,8 @@ export class PreviewModal {
       navigator.clipboard.writeText(this.currentXml)
         .then(() => {
           // Swap icon visually to indicate success
-          this.copyBtn.innerHTML = '<i data-lucide="check" style="color: var(--accent-success);"></i>';
-          if ((window as any).lucide) (window as any).lucide.createIcons();
+          this.setCopyIcon('check');
+          this.copyBtn.classList.add('is-success');
           
           if (this.onCopyCallback) {
             this.onCopyCallback(this.filenameEl.textContent || 'cfdi.xml');
@@ -74,14 +83,18 @@ export class PreviewModal {
           
           // Revert icon after 1.5 seconds
           setTimeout(() => {
-            this.copyBtn.innerHTML = '<i data-lucide="copy"></i>';
-            if ((window as any).lucide) (window as any).lucide.createIcons();
+            this.setCopyIcon('copy');
+            this.copyBtn.classList.remove('is-success');
           }, 1500);
         })
         .catch((err) => {
           console.error('Failed to copy XML content:', err);
         });
     });
+  }
+
+  private setCopyIcon(icon: 'copy' | 'check'): void {
+    this.copyBtn.innerHTML = `<i class="ph ph-${icon}" aria-hidden="true"></i>`;
   }
 
   /**

@@ -3,140 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+  <meta name="theme-color" content="#111110">
+
   <!-- SEO Meta Tags -->
-  <title>XML CFDI 4.0 Mock Generator | SAT Premium Testing Tool</title>
-  <meta name="description" content="Generador masivo y local de XML CFDI 4.0, Carta Porte 3.0 y Pagos 2.0 con cálculos matemáticos válidos y apego estricto a las especificaciones del SAT.">
-  <meta name="keywords" content="CFDI 4.0, Carta Porte 3.0, Pagos 2.0, SAT, XML Generator, Mock CFDI, Facturación Electrónica">
-  
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>⚡</text></svg>">
-  <link rel="stylesheet" href="./src/css/style.css">
+  <title>CFDI Sandbox · Generador de CFDI de prueba</title>
+  <meta name="description" content="CFDI Sandbox: generador masivo y 100% local de XML CFDI de prueba con Carta Porte, Pagos, Comercio Exterior y Nómina, cálculos exactos y timbre fiscal simulado para QA.">
+  <meta name="keywords" content="CFDI, SAT, XML de prueba, Carta Porte, Pagos, Comercio Exterior, Nómina, QA, Facturación Electrónica">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Fonts: IBM Plex Sans (UI) + JetBrains Mono (marca, código y consola) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 </head>
 <body>
 
   <div id="app">
     <!-- Header Section -->
-    <header>
+    <header class="app-header">
       <div class="brand">
-        <div class="brand-icon">
-          <!-- File code icon representation -->
-          <i data-lucide="file-code-2"></i>
-        </div>
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor"/>
+          <path d="M12 9.5 5.5 16 12 22.5M20 9.5l6.5 6.5-6.5 6.5" stroke="var(--color-on-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="14" y="14" width="4" height="4" rx="1" fill="var(--color-on-accent)"/>
+        </svg>
         <div class="brand-text">
-          <h1>XML CFDI 4.0 Mock Generator</h1>
-          <p>Generación masiva y aleatoria 100% local en navegador</p>
+          <h1>CFDI Sandbox</h1>
+          <p>Generador de CFDI de prueba · 100% local en tu navegador</p>
         </div>
       </div>
-      <div class="badge-cfdi">
-        SAT ESQUEMA 4.0
+      <div class="header-meta">
+        <span class="schema-chip" title="Versión del esquema que se genera actualmente">
+          <i class="ph ph-seal-check" aria-hidden="true"></i>
+          Esquema vigente: CFDI 4.0
+        </span>
+        <!-- Botón de repositorio temporalmente deshabilitado
+        <a class="icon-btn" href="https://github.com/ManuelQuiroga03/xmlmockgenerator" target="_blank" rel="noopener noreferrer" aria-label="Ver código fuente en GitHub" title="Código fuente en GitHub">
+          <i class="ph ph-github-logo" aria-hidden="true"></i>
+        </a>
+        -->
       </div>
     </header>
 
     <!-- Main Responsive Grid -->
     <main class="main-grid">
-      
+
       <!-- Left Column: Configuration Form -->
-      <section class="panel">
-        <h2 class="panel-title">
-          <i data-lucide="sliders-horizontal"></i>
-          Configuración del Lote
+      <section class="panel" aria-labelledby="config-title">
+        <h2 class="panel-title" id="config-title">
+          <i class="ph ph-sliders-horizontal" aria-hidden="true"></i>
+          Configuración del lote
         </h2>
 
         <form id="generator-form" onsubmit="return false;">
           <!-- Batch Size Quantity -->
           <div class="form-group">
-            <label for="batch-size">
-              Cantidad de XMLs a Generar
-              <span class="value" id="batch-size-value">50</span>
+            <label for="batch-size" class="label-row">
+              Cantidad de XML a generar
+              <output class="value" id="batch-size-value" for="batch-size">50</output>
             </label>
             <input type="range" id="batch-size" min="1" max="250" value="50" step="1">
           </div>
 
           <!-- Document Series & Starting Folio -->
-          <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem;">
+          <div class="field-row">
             <div class="form-group">
               <label for="doc-serie">Serie</label>
-              <input type="text" id="doc-serie" value="MOCK" placeholder="Ej. A" maxlength="10">
+              <input type="text" id="doc-serie" value="MOCK" placeholder="Ej. A" maxlength="10" autocomplete="off">
             </div>
             <div class="form-group">
-              <label for="doc-folio-start">Folio Inicial</label>
-              <input type="number" id="doc-folio-start" value="1001" min="1" step="1">
+              <label for="doc-folio-start">Folio inicial</label>
+              <input type="number" id="doc-folio-start" value="1001" min="1" step="1" inputmode="numeric">
             </div>
           </div>
 
           <!-- Document Type Selection -->
           <div class="form-group">
-            <label for="doc-type-select">Tipo de Comprobante</label>
+            <label for="doc-type-select">Tipo de comprobante</label>
             <select id="doc-type-select">
-              <option value="I">Ingreso (I) - Factura Estándar</option>
-              <option value="E">Egreso (E) - Nota de Crédito (Relacionada)</option>
-              <option value="T">Traslado (T) - Tránsito de Mercancías</option>
-              <option value="P">Pago (P) - Recibo de Pago 2.0</option>
+              <option value="I">Ingreso (I) · Factura estándar</option>
+              <option value="E">Egreso (E) · Nota de crédito relacionada</option>
+              <option value="T">Traslado (T) · Tránsito de mercancías</option>
+              <option value="P">Pago (P) · Recibo electrónico de pago</option>
+              <option value="N">Nómina (N) · Recibo de nómina</option>
             </select>
           </div>
 
-          <!-- Tax Catalogs Selection -->
+          <!-- Tax Catalogs Selection (options rendered from mockData catalogs) -->
           <div class="form-group">
             <label for="emisor-select">Emisor</label>
-            <select id="emisor-select">
-              <option value="random">Aleatorio (3 opciones)</option>
-              <option value="0">EKU9003173C9 (Escuela)</option>
-              <option value="1">AAA010101AAA (Autotransporte)</option>
-              <option value="2">RSO991122DY8 (Restaurante)</option>
-            </select>
+            <select id="emisor-select"></select>
           </div>
           <div class="form-group">
             <label for="receptor-select">Receptor</label>
-            <select id="receptor-select">
-              <option value="random">Aleatorio (4 opciones)</option>
-              <option value="0">URE180429BY4 (Universidad)</option>
-              <option value="1">XAXX010101000 (Público Gral)</option>
-              <option value="2">SOHM7509187Q8 (Persona Física)</option>
-              <option value="3">PEPJ8001019N2 (Act. Empresarial)</option>
-            </select>
+            <select id="receptor-select"></select>
           </div>
 
-          <!-- Complements Selector Cards -->
           <!-- Complements Selector Dropdown -->
           <div class="form-group">
-            <label for="complement-select">Complemento Especial</label>
-            <select id="complement-select">
-              <option value="none">Ninguno (Timbrado Estándar)</option>
-              <option value="cartaporte">Carta Porte 3.1 (Transporte de Carga)</option>
-              <option value="comercioexterior">Comercio Exterior 2.0 (Exportación CCE)</option>
-            </select>
+            <label for="complement-select">Complemento</label>
+            <select id="complement-select" aria-describedby="complement-hint"></select>
+            <p class="field-hint" id="complement-hint">Las opciones cambian según el tipo de comprobante.</p>
           </div>
 
           <!-- Submit Button -->
           <button type="button" class="btn-primary" id="generate-btn">
-            <i data-lucide="play"></i>
-            Generar y Descargar Lote (.ZIP)
+            <i class="ph-bold ph-download-simple" aria-hidden="true"></i>
+            <span>Generar y descargar lote (.zip)</span>
           </button>
         </form>
       </section>
 
       <!-- Right Column: Interactive Console and Summary -->
-      <section class="output-column">
-        
+      <section class="output-column" aria-label="Salida del generador">
+
         <!-- Console Terminal -->
         <div class="console-panel">
           <div class="console-header">
-            <div class="console-dots">
-              <span class="console-dot red"></span>
-              <span class="console-dot yellow"></span>
-              <span class="console-dot green"></span>
+            <div class="console-title">
+              <i class="ph ph-terminal-window" aria-hidden="true"></i>
+              Salida
             </div>
-            <div class="console-title">TERMINAL DE SALIDA</div>
-            <div class="console-clear" id="clear-console-btn" title="Limpiar Consola">
-              <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
-            </div>
+            <button type="button" class="icon-btn icon-btn--ghost" id="clear-console-btn" aria-label="Limpiar consola" title="Limpiar consola">
+              <i class="ph ph-broom" aria-hidden="true"></i>
+            </button>
           </div>
-          
-          <div class="console-logs" id="console-logs">
+
+          <div class="console-logs" id="console-logs" role="log" aria-live="polite" aria-label="Registro de archivos generados">
             <div class="log-line info">
-              <span class="log-timestamp">[--:--:--]</span>
+              <span class="log-timestamp">--:--:--</span>
               <span class="log-badge">INFO</span>
-              <span class="log-content">Sistema listo. Seleccione la configuración a la izquierda y presione "Generar".</span>
+              <span class="log-content">Listo. Configura el lote a la izquierda y presiona «Generar».</span>
             </div>
           </div>
         </div>
@@ -144,10 +142,10 @@
         <!-- Progress Tracking -->
         <div class="panel progress-panel">
           <div class="progress-header">
-            <span class="progress-status" id="progress-status">Esperando inicio...</span>
+            <span class="progress-status" id="progress-status">En espera</span>
             <span class="progress-pct" id="progress-pct">0%</span>
           </div>
-          <div class="progress-track">
+          <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-status" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div class="progress-fill" id="progress-fill"></div>
           </div>
         </div>
@@ -156,35 +154,31 @@
     </main>
 
     <!-- Footer -->
-    <footer>
-      <div class="footer-content">
-        <p>XML CFDI 4.0 Mock Generator &copy; 2026 Manuel Hernández</p>
-        <!-- Sección de Donaciones (Descomentar al registrar cuenta de Buy Me a Coffee)
-        <div class="donations-container">
-          <a href="https://www.buymeacoffee.com/manuelhernandez" target="_blank" class="coffee-btn-glass">
-            <i data-lucide="coffee"></i>
-            <span>Invítame un café</span>
-          </a>
-        </div>
-        -->
-      </div>
+    <footer class="app-footer">
+      <p>CFDI Sandbox &copy; 2026 Manuel Hernández</p>
+      <!-- Sección de Donaciones (Descomentar al registrar cuenta de Buy Me a Coffee)
+      <a href="https://www.buymeacoffee.com/manuelhernandez" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+        <i class="ph ph-coffee" aria-hidden="true"></i>
+        <span>Invítame un café</span>
+      </a>
+      -->
     </footer>
   </div>
 
   <!-- Preview XML Modal Overlay -->
-  <div class="modal-overlay" id="preview-modal">
-    <div class="modal-container">
+  <div class="modal-overlay" id="preview-modal" aria-hidden="true">
+    <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
         <div class="modal-title-area">
-          <h3>Previsualización XML</h3>
-          <p id="modal-filename">EKU9003173C9_URE180429BY4_I_1001.xml</p>
+          <h3 id="modal-title">Previsualización XML</h3>
+          <p id="modal-filename">archivo.xml</p>
         </div>
         <div class="modal-actions">
-          <button class="btn-icon" id="copy-xml-btn" title="Copiar al Portapapeles">
-            <i data-lucide="copy"></i>
+          <button type="button" class="icon-btn" id="copy-xml-btn" aria-label="Copiar XML al portapapeles" title="Copiar al portapapeles">
+            <i class="ph ph-copy" aria-hidden="true"></i>
           </button>
-          <button class="btn-icon" id="close-modal-btn" title="Cerrar Previsualización">
-            <i data-lucide="x"></i>
+          <button type="button" class="icon-btn" id="close-modal-btn" aria-label="Cerrar previsualización" title="Cerrar (Esc)">
+            <i class="ph ph-x" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -194,8 +188,6 @@
     </div>
   </div>
 
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Main entry module -->
   <script type="module" src="./src/main.ts"></script>
 </body>

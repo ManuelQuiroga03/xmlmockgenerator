@@ -6,11 +6,13 @@ export class ProgressPanel {
   private pctEl: HTMLElement;
   private statusEl: HTMLElement;
   private fillEl: HTMLElement;
+  private trackEl: HTMLElement | null;
 
   constructor() {
     this.pctEl = document.getElementById('progress-pct') as HTMLElement;
     this.statusEl = document.getElementById('progress-status') as HTMLElement;
     this.fillEl = document.getElementById('progress-fill') as HTMLElement;
+    this.trackEl = document.getElementById('progress-track');
   }
 
   /**
@@ -23,12 +25,13 @@ export class ProgressPanel {
     this.pctEl.textContent = `${roundedPct}%`;
     this.statusEl.textContent = statusText;
     this.fillEl.style.width = `${roundedPct}%`;
+    this.trackEl?.setAttribute('aria-valuenow', String(roundedPct));
   }
 
   /**
    * Resets the progress bar to its initial waiting state.
    */
   reset(): void {
-    this.update(0, 'Esperando inicio...');
+    this.update(0, 'En espera');
   }
 }
